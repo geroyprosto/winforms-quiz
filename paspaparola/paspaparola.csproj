@@ -79,5 +79,15 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\oyun\Resources\success.wav">
+      <Link>Resources\success.wav</Link>
+      <LogicalName>paspaparola.Resources.success.wav</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\oyun\Resources\wrong-answer-126515.wav">
+      <Link>Resources\wrong-answer-126515.wav</Link>
+      <LogicalName>paspaparola.Resources.wrong-answer-126515.wav</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

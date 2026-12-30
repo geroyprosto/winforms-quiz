@@ -70,16 +70,6 @@ namespace oyun {
         }
         
         /// <summary>
-        ///   System.Byte[] türünde yerelleştirilmiş bir kaynak arar.
-        /// </summary>
-        internal static byte[] success_fanfare_trumpets_6185 {
-            get {
-                object obj = ResourceManager.GetObject("success_fanfare_trumpets_6185", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
         ///   System.IO.MemoryStream öğesine benzeyen System.IO.UnmanagedMemoryStream türünde yerelleştirilmiş bir kaynak arar.
         /// </summary>
         internal static System.IO.UnmanagedMemoryStream wrong_answer_126515 {

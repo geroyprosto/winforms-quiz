@@ -1,0 +1,10 @@
+# Visual Studio user settings and caches
+.vs/
+*.suo
+*.user
+*.userosscache
+
+# MSBuild outputs
+[Bb]in/
+[Oo]bj/
+TestResults/

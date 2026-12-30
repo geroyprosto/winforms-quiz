@@ -7,17 +7,30 @@ namespace paspaparola
 {
     public partial class Form1 : Form
     {
-        SoundPlayer trueplayer = new SoundPlayer("D:\\indirilenler\\success-fanfare-trumpets-6185.wav");
-        SoundPlayer wrongplayer = new SoundPlayer("D:\\indirilenler\\wrong-answer-126515.wav");
+        private readonly SoundPlayer trueplayer;
+        private readonly SoundPlayer wrongplayer;
 
         public Form1()
         {
             InitializeComponent();
+            trueplayer = CreatePlayer("success.wav");
+            wrongplayer = CreatePlayer("wrong-answer-126515.wav");
+        }
+
+        private SoundPlayer CreatePlayer(string fileName)
+        {
+            var stream = typeof(Form1).Assembly.GetManifestResourceStream("paspaparola.Resources." + fileName)
+                ?? throw new InvalidOperationException("Ses kaynağı bulunamadı: " + fileName);
+            var player = new SoundPlayer(stream);
+            Disposed += (sender, args) =>
+            {
+                player.Dispose();
+                stream.Dispose();
+            };
+            return player;
         }
 
         int soruno = 0, dogru = 0, yanlis = 0, harfno = 0;
-        int bironcekidogrusayisi = 0;
-        int bironcekiyanlis = 0;
 
         private void komutlar_Enter(object sender, EventArgs e)
         {
